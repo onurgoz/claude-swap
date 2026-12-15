@@ -817,6 +817,20 @@ class TestSharingPosix:
         assert set(manifest["items"]) == {"settings.json", "CLAUDE.md", "skills"}
         assert manifest["mode"] == "symlink"
 
+    def test_links_rules_dir(self, share_setup):
+        # Claude Code 2.1.347 stops loading ~/.claude instructions under
+        # CLAUDE_CONFIG_DIR; without this link a session silently loses rules/.
+        source, session_dir, mgr = share_setup
+        (source / "rules").mkdir()
+        (source / "rules" / "code.md").write_text("rule")
+
+        mgr._sync_sharing(session_dir, share=True)
+
+        assert (session_dir / "rules").is_symlink()
+        assert (session_dir / "rules" / "code.md").read_text() == "rule"
+        manifest = json.loads((session_dir / SHARE_MANIFEST).read_text())
+        assert "rules" in manifest["items"]
+
     def test_idempotent(self, share_setup):
         source, session_dir, mgr = share_setup
         mgr._sync_sharing(session_dir, share=True)

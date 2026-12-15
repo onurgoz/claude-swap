@@ -129,7 +129,7 @@ cswap run 2 --share-peers       # let this session and your others message each 
 cswap run 2 --require-session   # refuse rather than run plain claude if 2 is the default login
 ```
 
-Sessions use your normal `~/.claude` setup (settings, CLAUDE.md, skills, MCP servers, etc.), but each account keeps its own chat history — pass `--share-history` if you want your accounts to continue the same conversations.
+Sessions use your normal `~/.claude` setup (settings, CLAUDE.md, rules, skills, MCP servers, etc.), but each account keeps its own chat history — pass `--share-history` if you want your accounts to continue the same conversations.
 
 Sessions also can't see each other across accounts by default. Claude Code discovers a peer through a registry under its config directory, and a session profile has its own, so a `cswap run` session and your default login are invisible to one another — even though both are listening and both belong to you. `--share-peers` shares that registry, and the two can then list and message each other.
 

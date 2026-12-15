@@ -16,7 +16,7 @@ would couple us to Claude's internal storage format and naming, where a
 mismatch is a hard "logged out" failure instead of a harmless stale entry.
 
 Sharing: by default the user's ``settings.json``, ``keybindings.json``,
-``CLAUDE.md``, ``skills/``, ``commands/``, and ``agents/`` follow them into
+``CLAUDE.md``, ``skills/``, ``commands/``, ``agents/`` and ``rules/`` follow them into
 the session profile — symlinks on macOS/Linux (Claude's settings writer
 detects symlinks and writes through to the target, so in-session ``/config``
 changes land in ``~/.claude``), copies re-synced on every launch on Windows.
@@ -88,6 +88,9 @@ SHARED_ITEMS = (
     "skills",
     "commands",
     "agents",
+    # Claude Code 2.1.347: under CLAUDE_CONFIG_DIR, ~/.claude instructions stop
+    # loading; CLAUDE.md is linked above, rules/ has to follow it too.
+    "rules",
 )
 
 # Conversation-history items linked additionally under --share-history.
